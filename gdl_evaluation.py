@@ -49,7 +49,7 @@ class Analysis:
     exact: float | None            # nur für n <= EXACT_N_MAX
     team_mean: float | None        # gemeinsames Merken bei gleichem m (nur wenn aufgeteilt wird)
     team_se: float | None
-    pooled_mean: float | None      # untere Schranke: gemeinsames Gedächtnis mit p·m Paaren
+    pooled_mean: float | None      # Vergleichswert: gemeinsames Gedächtnis mit p·m Paaren (keine bewiesene untere Schranke)
     pooled_se: float | None
     none: int
     full: float
@@ -97,7 +97,7 @@ def ladder_rows(n: int, p: int, games: int, seed: int) -> list[dict]:
 
 
 def share_rows(n: int, p: int, games: int, seed: int) -> list[dict]:
-    """E4: Team, Aufteilen mit r = 1 und (bei p >= 3) r = 2, dazu die untere Schranke (Team mit p·m Paaren)."""
+    """E4: Team, Aufteilen mit r = 1 und (bei p >= 3) r = 2, dazu der Vergleichswert (Team mit p·m Paaren)."""
     rows = []
     for m in curve_ms(n):
         row = {"m": m}
@@ -201,10 +201,10 @@ def verdict_forget(rows: list[dict]) -> tuple[str, str]:
 
 
 def verdict_search(n: int, m: int, p: int, team: float, split: float, best: float, lower: float, uses_share: bool) -> tuple[str, str]:
-    """E5: wie viel besser ist das gefundene Protokoll als die beste einfache Regel, wie weit ist die untere Schranke weg?"""
+    """E5: wie viel besser ist das gefundene Protokoll als die beste einfache Regel, wie weit ist der Vergleichswert weg?"""
     simple = min(team, split)
     gain = 100.0 * (simple - best) / simple
     share_text = ("Im besten gefundenen Protokoll kommt ein Aufdecken eigener Karten zur Mitteilung vor." if uses_share else
                   "Im besten gefundenen Protokoll kommt kein Aufdecken eigener Karten zur Mitteilung vor; die Suche startet aber nur von Regeln ohne Mitteilung, ein Beweis, dass Zeichen nie helfen, ist das nicht.")
     return "info", (f"Für n = {n}, m = {m}, {p} Spieler: bestes gefundenes Protokoll **{de(best, 2)}**, beste einfache Regel {de(simple, 2)} (gemeinsam {de(team, 2)}, aufgeteilt "
-                    f"{de(split, 2)}): {de(gain, 1)} % weniger als die beste einfache Regel. Untere Schranke (gemeinsames Gedächtnis mit {p * m} Paaren) {de(lower, 2)}. {share_text}")
+                    f"{de(split, 2)}): {de(gain, 1)} % weniger als die beste einfache Regel. Vergleichswert (gemeinsames Gedächtnis mit {p * m} Paaren) {de(lower, 2)}, keine bewiesene untere Schranke. {share_text}")

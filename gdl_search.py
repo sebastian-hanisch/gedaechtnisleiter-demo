@@ -167,7 +167,7 @@ class SearchResult:
     split: float                # einfache Regel: aufgeteilt nach Nummer mod p
     best: float                 # bestes gefundenes Protokoll
     best_start: str             # von welcher Regel aus gefunden
-    lower: float                # untere Schranke: gemeinsames Gedächtnis mit p·m Paaren
+    lower: float                # Vergleichswert: gemeinsames Gedächtnis mit p·m Paaren (keine bewiesene untere Schranke)
     uses_share: bool            # kommt im besten Protokoll irgendwo ein Aufdecken eigener Karten zur Mitteilung vor?
     lines: list = field(default_factory=list)   # die wichtigsten Entscheidungen als Text
 

@@ -144,8 +144,8 @@ if a.team_mean is not None:
     # Delta immer als „mein Wert minus Referenz“; die Farbe regelt delta_color="inverse" (Vorzeichen-Falle, DEMO-PLAYBOOK §2).
     d1.metric("Gemeinsames Merken (alle dasselbe, gleiches m)", de(a.team_mean, 1), delta=f"{de(a.mean - a.team_mean, 1)} Aufteilen gegen gemeinsam", delta_color="inverse",
               help="Alle Spieler merken dieselben m Paare. Vergleichswert zur gewählten Aufteilung, gleicher Zufalls-Seed.")
-    d2.metric(f"Untere Schranke (gemeinsames Gedächtnis mit {settings.p * settings.m_eff} Paaren)", de(a.pooled_mean, 1), delta="mehr kann das Team nicht wissen", delta_color="off",
-              help="So schnell wäre das Team, wenn alle alles wüssten, was die p Spieler zusammen merken, ohne dass der Zuständige dran sein muss. In den gerechneten Fällen lag kein gefundenes Protokoll darunter; bewiesen ist das nicht.")
+    d2.metric(f"Vergleichswert (gemeinsames Gedächtnis mit {settings.p * settings.m_eff} Paaren)", de(a.pooled_mean, 1), delta="mehr Paare merkt das Team zusammen nicht", delta_color="off",
+              help="So schnell wäre das Team, wenn alle alles wüssten, was die p Spieler zusammen merken, ohne dass der Zuständige dran sein muss. In den beiden Suchfällen aus Experiment 4 lag kein gefundenes Protokoll darunter; eine bewiesene untere Schranke ist der Wert nicht.")
 
 # --- Kernfrage -----------------------------------------------------------------------------------------------------------------------------
 
@@ -221,14 +221,14 @@ getattr(st, kind)(text)
 
 st.markdown("---")
 st.subheader("🔬 Experiment 3: Teilen lohnt, bis das Gedächtnis reicht")
-st.caption("Aufteilen (jede Karte merkt einer, bei p ≥ 3 auch zwei) gegen gemeinsames Merken, dazu die untere Schranke (gemeinsames Gedächtnis mit p·m Paaren). "
+st.caption("Aufteilen (jede Karte merkt einer, bei p ≥ 3 auch zwei) gegen gemeinsames Merken, dazu als Vergleichswert ein gemeinsames Gedächtnis mit p·m Paaren (keine bewiesene Schranke). "
            "Bis n = 8 exakt, darüber Simulation; Spieler p wie in der Seitenleiste.")
 rows = gated("share", dict(n=settings.n, p=settings.p, games=settings.games, seed=settings.seed), "▶ Teilen rechnen", 15, lambda: _share(settings.n, settings.p, settings.games, settings.seed))
 if rows:
     series = [("team", "alle merken dasselbe", C.COLOR_TEAM), ("r1", "aufgeteilt (r = 1)", C.COLOR_SPLIT)]
     if settings.p >= 3:
         series.append(("r2", "jede Karte merken zwei (r = 2)", C.COLOR_WINDOW))
-    series.append(("bound", f"untere Schranke (Team mit {settings.p}·m Paaren)", C.COLOR_BOUND))
+    series.append(("bound", f"Vergleichswert (Team mit {settings.p}·m Paaren)", C.COLOR_BOUND))
     st.plotly_chart(build_curves(settings.n, rows, series), width="stretch", key="share_chart")
     kind, text = V.verdict_share(settings.n, settings.p, rows)
     getattr(st, kind)(text)
@@ -249,7 +249,7 @@ if st.session_state.get("done_search") == case:
     s1.metric("Bestes gefundenes Protokoll", de(res.best, 2))
     s2.metric("Gemeinsam merken", de(res.team, 2))
     s3.metric("Aufgeteilt (mod p)", de(res.split, 2))
-    s4.metric("Untere Schranke", de(res.lower, 2), help="Gemeinsames Gedächtnis mit p·m Paaren.")
+    s4.metric("Vergleichswert", de(res.lower, 2), help="Gemeinsames Gedächtnis mit p·m Paaren; keine bewiesene untere Schranke.")
     kind, text = V.verdict_search(res.n, res.m, res.p, res.team, res.split, res.best, res.lower, res.uses_share)
     getattr(st, kind)(text)
     with st.expander("Die wichtigsten Entscheidungen des gefundenen Protokolls"):
@@ -266,7 +266,7 @@ st.markdown(
 |---|---|---|
 | **Alle sehen jede Aufdeckung und passen perfekt auf, niemand macht Fehler** | Mit Unaufmerksamkeit oder Fehlern ist es ein anderes Modell. | Nein |
 | **Reden, Zeigen und Zeichen sind verboten** | Mit Reden könnte das Team Gedächtnis auslagern („die 7 liegt links oben“) und käme dem vollen Gedächtnis näher. Auch die Wahl der Aufdeckung kann ein Zeichen sein (kostet einen Versuch). | Nein; im besten gefundenen Protokoll von Experiment 4 kam kein Aufdecken eigener Karten zur Mitteilung vor (die Suche startet nur von Regeln ohne Mitteilung, kein Beweis) |
-| **Gedächtnis = m Paare Nummer → Platz, Vergessen nach fester Regel** | Das Fenster der letzten m Aufdeckungen ist schlechter als das Merken nach Wichtigkeit (Experiment 1): bei kleinem bis mittlerem m um ein Vielfaches (n = 100), bei m = n − 1 noch 6 % (n = 8) bis 35 % (n = 100) darüber. Eine Zahl nur ohne Platz oder ein Platz ohne Nummer wurde nicht gerechnet. | Fenster und Reihenfolge ja, andere Gedächtnisformen nein |
+| **Gedächtnis = m Paare Nummer → Platz, Vergessen nach fester Regel** | Das Fenster der letzten m Aufdeckungen ist schlechter als das Merken nach Wichtigkeit (Experiment 1): bei n = 100 braucht es bei m = 1 gut das 1,5-Fache und bei m = 30 das 3,75-Fache an Aufdeckungen, bei m = n − 1 noch 6 % (n = 8) bis 35 % (n = 100) darüber. Eine Zahl nur ohne Platz oder ein Platz ohne Nummer wurde nicht gerechnet. | Fenster und Reihenfolge ja, andere Gedächtnisformen nein |
 | **Aufteilen nach Nummer mod p mit r Besitzern** | Eine einfache Wahl, kein bestes Protokoll; bei knappem Gedächtnis gut, bei reichlichem schlechter als gemeinsames Merken (Experiment 3). | Für die gewählten Einstellungen |
 | **Die Suche nach Protokollen (Experiment 4)** | Nur n ≤ 6, lokale Suche, kein Beweis, dass kein besseres Protokoll existiert; für große n wurde nicht gesucht. | Nur die gezeigten Fälle |
 | **Anordnung zufällig, und die Spieler wählen unbekannte Plätze zufällig** | Die Zahlen hängen im Modell nicht von der Anordnung ab (für n = 4 über alle Anordnungen geprüft). Würden die Spieler nach fester Regel aufdecken, etwa von links, könnte ein Muster in der Anordnung eine Rolle spielen. | Nur das Modell; feste Aufdeckregeln nein |
@@ -293,7 +293,7 @@ $$E_\infty = n + (n - H_n) = 2n - H_n, \qquad H_n = \sum_{i=1}^{n} \frac{1}{i}$$
 
 $$(I - P)\,e = \mathbf{1}_{\text{Zustände mit } k \le n}$$
 
-**Literatur.** Die Formeln für $E_0$ und $E_\infty$ sind Lehrbuchwissen (Rekorde in Zufallspermutationen, harmonische Zahlen); keine Quelle im Volltext gelesen.
+**Herkunft der Formeln.** $E_0$ und $E_\infty$ sind oben hergeleitet (Rekorde in Zufallspermutationen, harmonische Zahlen) und in den Tests in Bruchrechnung nachgerechnet.
         """
     )
 

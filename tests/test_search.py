@@ -1,4 +1,4 @@
-"""Protokollsuche (gdl_search.py): die einfachen Startregeln gegen die exakten Ketten, die gefundenen Protokolle gegen die Zahlen der README und die untere Schranke."""
+"""Protokollsuche (gdl_search.py): die einfachen Startregeln gegen die exakten Ketten, die gefundenen Protokolle gegen die Zahlen der README und den Vergleichswert."""
 
 import math
 
