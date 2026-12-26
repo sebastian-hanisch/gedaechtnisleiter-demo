@@ -89,6 +89,19 @@ Weiter unten: eine **Partie Zug für Zug**, vier **🔬 Experimente**, **🚧 Wo
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-viel-merken-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Team muss verdeckte, nummerierte Karten **der Reihe nach** finden. Reihum deckt jeder eine auf, reden darf niemand. Wer die gesuchte Karte kennt, trifft sicher, sonst wird geraten.
+
+Entscheidend ist, wie viele gesehene Karten sich jeder merken kann. Ist das Gedächtnis knapp, kann es helfen, die Karten unter den Spielern **aufzuteilen**: Zusammen weiß das Team dann mehr. Ist es reichlich, schadet das, weil eine Karte nur noch einer kennt, und der ist nicht immer dran. Alles gilt für ein Spiel mit gewählten Annahmen: Alle passen perfekt auf und machen keine Fehler.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-viel-merken-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Gedächtnisleiter", expanded=True):
     st.markdown(
         """
@@ -276,6 +289,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-viel-merken-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ verdeckte Karten, $p$ Spieler reihum und ein Gedächtnis von $m$ Paaren aus Nummer und Platz je Spieler. Gesucht ist die mittlere Zahl der Aufdeckungen, bis alle Karten in der Reihenfolge ihrer Nummern offen sind.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Karten und Plätze |
+| $k$ | gesuchte Nummer |
+| $m$ | Gedächtnis: höchstens so viele Paare aus Nummer und Platz je Spieler |
+| $E_0$, $E_\infty$ | mittlere Zahl der Aufdeckungen ohne und mit vollem Gedächtnis |
+| $H_n$ | harmonische Zahl $1 + 1/2 + \dots + 1/n$ |
+| $M$ | Menge der gemerkten Nummern |
+| $U$ | Nummern ab $k$, die nicht gemerkt sind |
+| $P$ | Übergangsmatrix der Zustände |
+| $e$ | erwartete Zahl der restlichen Aufdeckungen je Zustand |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-viel-merken-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Modell.** $n$ Karten mit den Nummern $1, \dots, n$ liegen gleichverteilt zufällig auf $n$ Plätzen. Gesucht ist die Nummer $k$ (zuerst $k = 1$). Eine Aufdeckung kostet 1; trifft sie $k$, wird $k$ um 1 größer, sonst
